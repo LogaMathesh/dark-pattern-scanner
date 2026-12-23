@@ -1,3 +1,4 @@
+import { steady } from '../src/crawler/session.js';
 import { offerEnd } from '../src/detectors/util.js';
 import { describe, expect, it } from 'vitest';
 import { isPrivateAddress, normaliseUrl, UrlGuard } from '../src/crawler/guard.js';
@@ -50,6 +51,17 @@ describe('safety gates', () => {
     expect(isPincodeBox('pincode', ['address line 1', 'mobile'])).toBe(false);
     expect(isPincodeBox('postal-code', ['cc-number card'])).toBe(false);
     for (const f of ['pin', 'UPI PIN', 'otp', 'email', 'search']) expect(isPincodeBox(f, [])).toBe(false);
+  });
+  it('tries a refused picture again, but not other errors', async () => {
+    let n = 0;
+    expect(await steady(async () => { if (++n < 3) throw new Error('Page.captureScreenshot: Unable to capture screenshot'); return 'picture'; }, 1)).toBe('picture');
+    expect(n).toBe(3);
+    n = 0;
+    await expect(steady(async () => { n++; throw new Error('Unable to capture screenshot'); }, 1)).rejects.toThrow(/Unable/);
+    expect(n).toBe(4);
+    n = 0;
+    await expect(steady(async () => { n++; throw new Error('Page closed'); }, 1)).rejects.toThrow(/closed/);
+    expect(n).toBe(1);
   });
   it('reads offer end dates in the common Indian styles', () => {
     const end = Date.UTC(2026, 8, 30, 18, 30);

@@ -15,6 +15,16 @@ export async function launchBrowser(): Promise<Browser> {
   throw new Error(`No usable browser was found. Install Microsoft Edge or Google Chrome, then try again. (${errors.join(' | ')})`);
 }
 
+/** A busy computer can make the browser refuse a picture for a moment. Tries again before giving up. */
+export async function steady<T>(take: () => Promise<T>, wait = 700): Promise<T> {
+  for (let i = 1; ; i++) {
+    try { return await take(); } catch (e) {
+      if (i >= 4 || !/Unable to capture screenshot/i.test(String(e))) throw e;
+      await sleep(wait * i);
+    }
+  }
+}
+
 /** Reads the page, waiting and trying again if it reloads itself midway. */
 export async function read<T>(page: Page, script: string): Promise<T> {
   for (let i = 0; ; i++) {

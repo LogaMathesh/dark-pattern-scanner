@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import type { Page } from 'playwright-core';
 import { asset } from '../paths.js';
 import type { Shot, TextBox } from '../types.js';
-import { read, sleep } from './session.js';
+import { read, sleep, steady } from './session.js';
 
 const BOXES = readFileSync(asset('text-boxes.js'), 'utf8');
 const MAX_HEIGHT = 7000;
@@ -31,8 +31,11 @@ export async function longShot(page: Page, file: string): Promise<Shot> {
   await sleep(150);
   await read(page, HOLD);
   const height = Math.min(MAX_HEIGHT, Math.max(900, await read<number>(page, 'document.documentElement.scrollHeight')));
-  const boxes = (await read<TextBox[]>(page, BOXES)).filter((b) => b.y + b.h <= height);
-  const image = await page.screenshot({ type: 'jpeg', quality: 72, fullPage: true, clip: { x: 0, y: 0, width: 1280, height }, timeout: 30_000 });
+  // Positions are read again with each try, so they always belong to the picture that is kept.
+  const { boxes, image } = await steady(async () => ({
+    boxes: (await read<TextBox[]>(page, BOXES)).filter((b) => b.y + b.h <= height),
+    image: await page.screenshot({ type: 'jpeg', quality: 72, fullPage: true, clip: { x: 0, y: 0, width: 1280, height }, timeout: 30_000 }),
+  }));
   await read(page, RELEASE).catch(() => {});
   return { file, sha256: save(file, image), width: 1280, height, boxes, capturedAt: Date.now() };
 }
@@ -41,8 +44,10 @@ export async function longShot(page: Page, file: string): Promise<Shot> {
 export async function screenShot(page: Page, file: string): Promise<Shot> {
   await read(page, HOLD);
   const at = await read<{ x: number; y: number }>(page, '({ x: scrollX, y: scrollY })');
-  const boxes = (await read<TextBox[]>(page, BOXES)).map((b) => ({ ...b, x: b.x - at.x, y: b.y - at.y })).filter((b) => b.y >= 0 && b.y + b.h <= 900);
-  const image = await page.screenshot({ type: 'jpeg', quality: 80, timeout: 30_000 });
+  const { boxes, image } = await steady(async () => ({
+    boxes: (await read<TextBox[]>(page, BOXES)).map((b) => ({ ...b, x: b.x - at.x, y: b.y - at.y })).filter((b) => b.y >= 0 && b.y + b.h <= 900),
+    image: await page.screenshot({ type: 'jpeg', quality: 80, timeout: 30_000 }),
+  }));
   await read(page, RELEASE).catch(() => {});
   return { file, sha256: save(file, image), width: 1280, height: 900, boxes, capturedAt: Date.now() };
 }

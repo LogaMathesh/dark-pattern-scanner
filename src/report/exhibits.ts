@@ -1,6 +1,7 @@
 import { basename } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import type { Browser } from 'playwright-core';
+import { steady } from '../crawler/session.js';
 import { locate, union } from '../locate.js';
 import type { FinalFinding } from '../review.js';
 import type { Scan } from '../store.js';
@@ -66,7 +67,7 @@ async function crop(browser: Browser, shot: Shot, area: Rect, marks: { n: number
         <div style="position:absolute;left:${tx}px;top:${ty}px;width:26px;height:26px;background:#d0021b;color:#fff;font:700 16px/26px sans-serif;text-align:center;border-radius:3px">${n}</div>`;
     }).join('');
     await page.setContent(`<body style="margin:0;overflow:hidden;position:relative;width:${area.w}px;height:${area.h}px"><img style="position:absolute;left:${-area.x}px;top:${-area.y}px;width:${shot.width}px;height:${shot.height}px" src="data:image/jpeg;base64,${readFileSync(shot.file).toString('base64')}">${boxes}</body>`, { waitUntil: 'load' });
-    return (await page.screenshot({ type: 'jpeg', quality: 82 })).toString('base64');
+    return (await steady(() => page.screenshot({ type: 'jpeg', quality: 82 }))).toString('base64');
   } finally { await context.close(); }
 }
 

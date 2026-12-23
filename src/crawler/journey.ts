@@ -6,7 +6,7 @@ import type { ButtonInfo, Journey, LinkInfo, PageFacts, Step, StepName } from '.
 import { sameSite, UrlGuard } from './guard.js';
 import { Robots } from './robots.js';
 import { isPincodeBox, mayClick, PUBLIC_PINCODE, type ClickPurpose } from './safety.js';
-import { launchBrowser, NavError, read, sleep, Visitor } from './session.js';
+import { launchBrowser, NavError, read, sleep, steady, Visitor } from './session.js';
 import { longShot, scrollThrough, toTop } from './shot.js';
 
 export const PAGE_SCRIPT = readFileSync(asset('page-script.js'), 'utf8');
@@ -51,7 +51,7 @@ export async function runJourney(startUrl: string, opt: JourneyOptions): Promise
     const tall = name === 'options' || name === 'cart' || name === 'checkout' || name === 'membership';
     await toTop(page);
     const height = tall ? Math.min(2400, Math.max(900, await page.evaluate('document.documentElement.scrollHeight') as number)) : 900;
-    await page.screenshot({ path: file, type: 'jpeg', quality: 65, scale: 'css', timeout: 20_000, ...(tall ? { fullPage: true, clip: { x: 0, y: 0, width: 1280, height } } : {}) })
+    await steady(() => page.screenshot({ path: file, type: 'jpeg', quality: 65, scale: 'css', timeout: 20_000, ...(tall ? { fullPage: true, clip: { x: 0, y: 0, width: 1280, height } } : {}) }))
       .then(() => { step.screenshot = file; }, () => {});
     step.shot = await longShot(page, join(opt.evidenceDir, `${step.id}-full.jpg`)).catch(() => undefined);
     j.steps.push(step);
