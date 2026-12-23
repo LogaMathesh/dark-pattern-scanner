@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "dark-pattern-scanner",
   "display_name": "Dark Pattern Scanner",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Checks Indian shopping websites for the 13 prohibited dark patterns, and helps you sign and send a complaint with marked screenshots.",
   "long_description": "Give Claude a shopping website. The scanner visits it as a guest in a real browser, adds one product to the cart and checks for the 13 dark patterns in India's Guidelines for Prevention and Regulation of Dark Patterns, 2023.\n\n**What you get**\n\n- A PDF report where every suspected pattern is shown in a marked screenshot, with the page address and time\n- How the price changed from product page to cart\n- A complaint letter to the National Consumer Helpline\n- A page on your own computer to sign it, then send it by Gmail, WhatsApp or the government portal\n\n**What it never does**\n\n- Log in to a shop, place an order or pay\n- Send a complaint unless you press Send yourself\n- Work around a website that refuses automated visits\n- Share your details, except in the complaint you choose to send\n\nResults are suspicions with evidence, not legal findings. Check each one on the live page before you complain.\n\n**Needs:** Microsoft Edge or Google Chrome.",
   "author": {

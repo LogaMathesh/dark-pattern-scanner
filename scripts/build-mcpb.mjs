@@ -32,7 +32,12 @@ cpSync('assets', `${stage}/assets`, { recursive: true });
 cpSync('node_modules/playwright-core', `${stage}/node_modules/playwright-core`, { recursive: true });
 for (const f of ['LICENSE', 'PRIVACY.md', 'README.md']) cpSync(f, `${stage}/${f}`);
 for (const f of ['manifest.json', 'icon.png', 'screenshots']) if (existsSync(`package/${f}`)) cpSync(`package/${f}`, `${stage}/${f}`, { recursive: true }); else throw new Error(`package/${f} is missing.`);
-writeFileSync(`${stage}/package.json`, JSON.stringify({ name: pkg.name, version: pkg.version, license: pkg.license, type: 'module', private: true, dependencies: { 'playwright-core': pkg.dependencies['playwright-core'] } }, null, 2));
+writeFileSync(`${stage}/package.json`, JSON.stringify({
+  name: pkg.name, version: pkg.version, description: pkg.description, author: pkg.author, license: pkg.license, repository: pkg.repository, homepage: pkg.homepage,
+  type: 'module', private: true, bin: { [pkg.name]: 'server/index.js' }, engines: pkg.engines,
+  // Carried inside the package, so that npx has nothing else to download.
+  dependencies: { 'playwright-core': pkg.dependencies['playwright-core'] }, bundleDependencies: ['playwright-core'],
+}, null, 2));
 
 const mcpb = (...a) => execFileSync(process.execPath, ['node_modules/@anthropic-ai/mcpb/dist/cli/cli.js', ...a], { stdio: 'inherit' });
 mcpb('validate', `${stage}/manifest.json`);
@@ -40,6 +45,8 @@ rmSync(out, { force: true });
 mcpb('pack', stage, out);
 console.log(`\nBuilt ${out} (${(statSync(out).size / 1048576).toFixed(1)} MB)`);
 
-execFileSync('npm pack --pack-destination release', { stdio: 'inherit', shell: true });
+// The same files as an npm package, without the pictures that only Claude Desktop shows.
+for (const f of ['screenshots', 'manifest.json', 'icon.png']) rmSync(`${stage}/${f}`, { recursive: true, force: true });
+execFileSync('npm pack --silent --pack-destination ../../release', { cwd: stage, stdio: 'inherit', shell: true });
 renameSync(`release/${pkg.name}-${pkg.version}.tgz`, `release/${pkg.name}.tgz`);
 console.log(`Built release/${pkg.name}.tgz`);

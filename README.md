@@ -84,13 +84,13 @@ The server works with any app that supports MCP. You need [Node.js](https://node
 **Claude Code** on macOS or Linux:
 
 ```bash
-claude mcp add --scope user dark-pattern-scanner -- npx -y https://github.com/LogaMathesh/dark-pattern-scanner/releases/download/v1.1.0/dark-pattern-scanner.tgz
+claude mcp add --scope user dark-pattern-scanner -- npx -y https://github.com/LogaMathesh/dark-pattern-scanner/releases/download/v1.1.1/dark-pattern-scanner.tgz
 ```
 
 **Claude Code** on Windows:
 
 ```powershell
-claude mcp add --scope user dark-pattern-scanner -- cmd /c npx -y https://github.com/LogaMathesh/dark-pattern-scanner/releases/download/v1.1.0/dark-pattern-scanner.tgz
+claude mcp add --scope user dark-pattern-scanner -- cmd /c npx -y https://github.com/LogaMathesh/dark-pattern-scanner/releases/download/v1.1.1/dark-pattern-scanner.tgz
 ```
 
 **Other apps**, in their MCP settings:
@@ -100,7 +100,7 @@ claude mcp add --scope user dark-pattern-scanner -- cmd /c npx -y https://github
   "mcpServers": {
     "dark-pattern-scanner": {
       "command": "npx",
-      "args": ["-y", "https://github.com/LogaMathesh/dark-pattern-scanner/releases/download/v1.1.0/dark-pattern-scanner.tgz"]
+      "args": ["-y", "https://github.com/LogaMathesh/dark-pattern-scanner/releases/download/v1.1.1/dark-pattern-scanner.tgz"]
     }
   }
 }

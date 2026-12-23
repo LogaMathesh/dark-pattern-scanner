@@ -1,6 +1,6 @@
 {
   "name": "dark-pattern-scanner",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "MCP server that checks Indian shopping websites for the 13 prohibited dark patterns and helps you send a complaint with proof",
@@ -36,13 +36,5 @@
     "url": "git+https://github.com/LogaMathesh/dark-pattern-scanner.git"
   },
   "homepage": "https://github.com/LogaMathesh/dark-pattern-scanner#readme",
-  "bugs": "https://github.com/LogaMathesh/dark-pattern-scanner/issues",
-  "bin": {
-    "dark-pattern-scanner": "dist/server.js"
-  },
-  "files": [
-    "dist",
-    "assets",
-    "PRIVACY.md"
-  ]
+  "bugs": "https://github.com/LogaMathesh/dark-pattern-scanner/issues"
 }
