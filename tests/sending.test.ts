@@ -152,12 +152,14 @@ it('works in a real browser: sign, read, test, send, and save nothing unless ask
     expect(await page.locator('#makeMsg').textContent()).toBe('Add your signature.');
     const b = (await page.locator('#pad').boundingBox())!;
     await page.mouse.move(b.x + 80, b.y + 90); await page.mouse.down(); await page.mouse.move(b.x + 160, b.y + 50, { steps: 6 }); await page.mouse.move(b.x + 260, b.y + 110, { steps: 6 }); await page.mouse.up();
+    const loaded = page.locator('#pdf').evaluate((f) => new Promise((ok) => f.addEventListener('load', () => setTimeout(ok, 500), { once: true })));
     await page.getByRole('button', { name: 'Create signed PDF' }).click();
     await page.locator('#ready').waitFor({ timeout: 60_000 });
     await page.getByLabel('Gmail address').fill(ME); await page.getByLabel('App password').fill(GOOD);
     await page.getByRole('button', { name: 'Send complaint' }).click();
     expect(await page.locator('#sendMsg').textContent()).toMatch(/Tick the box/);
     expect(inbox).toEqual([]);
+    await loaded; // as a person would, read the PDF before ticking the box
     await page.getByLabel(/I have read the PDF/).check();
     await page.getByRole('button', { name: 'Send complaint' }).click();
     await page.getByText('Gmail accepted your complaint').waitFor();
