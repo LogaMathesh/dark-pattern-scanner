@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign and send your complaint</title>
+<link rel="icon" href="data:,">
+<style nonce="__NONCE__">
+:root{--ink:#17202b;--soft:#55606e;--line:#c9d0d8;--navy:#1b3a5c;--wash:#f3f6f9;--red:#b3121d;--ok:#1d6b3f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:30px;line-height:1.2;font-weight:600;color:var(--navy);margin:0 0 8px}
+h2{font-size:20px;line-height:1.3;font-weight:600;color:var(--navy);margin:44px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+h3{font-size:17px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px}.soft{color:var(--soft)}.small{font-size:14px}
+a{color:var(--navy)}
+label{display:block;font-weight:600;margin:0 0 4px}
+input[type=text],input[type=email],input[type=password]{width:100%;height:44px;padding:0 12px;font:inherit;color:inherit;border:1px solid #8d97a3;border-radius:4px;background:#fff}
+.field{margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0}
+.check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--navy)}
+.check label{font-weight:400;margin:0}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;border-radius:4px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-decoration:none}
+button:hover,.button:hover{background:var(--wash)}
+button.main{background:var(--navy);color:#fff}button.main:hover{background:#142c46}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #e0861a;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pad{position:relative;border:1px solid #8d97a3;border-radius:4px;background:#fff;margin:0 0 12px}
+.pad canvas{display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
+.pad::after{content:"";position:absolute;left:6%;right:6%;bottom:44px;border-bottom:1px solid var(--line);pointer-events:none}
+.note{background:var(--wash);padding:14px 16px;margin:16px 0}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note.warn{background:#fdf1f1}
+.msg{margin:14px 0 0;font-weight:600}.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+iframe{display:block;width:100%;height:min(78vh,820px);border:1px solid #8d97a3;margin:0 0 10px}
+.way{padding:24px 0;border-bottom:1px solid var(--line)}.way:last-of-type{border-bottom:0}
+textarea{width:100%;height:150px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;color:inherit;border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+@media(max-width:560px){main{padding-top:24px}h1{font-size:25px}.two{grid-template-columns:1fr}.row button,.row .button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign and send your complaint</h1>
+  <p id="intro" class="soft">Loading…</p>
+  <div id="already" class="note" hidden></div>
+
+  <form id="form" novalidate hidden>
+    <h2>1. Your details</h2>
+    <p class="soft">These are printed on the letter. This page runs on your own computer.</p>
+    <div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" maxlength="100"></div>
+    <div class="two">
+      <div class="field"><label for="place">City and state</label><input id="place" type="text" autocomplete="off" maxlength="120"></div>
+      <div class="field"><label for="contact">Phone or email</label><input id="contact" type="text" autocomplete="off" maxlength="120"></div>
+    </div>
+
+    <h2>2. Your signature</h2>
+    <p class="soft" id="padHelp">Draw it in the box, upload a picture of it, or use your typed name.</p>
+    <div class="pad"><canvas id="pad" role="img" aria-label="Signature box" aria-describedby="padHelp"></canvas></div>
+    <div class="row">
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="upload">Upload picture</button>
+      <button type="button" id="typed">Use typed name</button>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+    <div class="check"><input id="remember" type="checkbox"><label for="remember">Remember my details and signature on this computer. They are saved in your reports folder. Leave this empty to save nothing.</label></div>
+    <div class="row"><button class="main" id="make">Create signed PDF</button></div>
+    <p class="msg" id="makeMsg" role="status"></p>
+  </form>
+
+  <section id="ready" hidden>
+    <h2 id="readyTitle" tabindex="-1">3. Check it and send it</h2>
+    <iframe id="pdf" title="Your signed complaint"></iframe>
+    <p class="small soft">Saved in your reports folder as <span id="fileName"></span>. <a id="pdfTab" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>
+    <div id="warn" class="note warn" hidden></div>
+    <p>Choose <strong>one</strong> way to send it.</p>
+
+    <div class="way">
+      <h3>Email it from your Gmail</h3>
+      <p>Sends the letter and PDF to <strong id="helpline"></strong>.</p>
+      <p class="soft small">The helpline's contact page lists this address but does not say that it accepts complaints. WhatsApp and the portal are confirmed ways to complain.</p>
+      <div class="two">
+        <div class="field"><label for="gmail">Gmail address</label><input id="gmail" type="email" autocomplete="email" maxlength="200"></div>
+        <div class="field"><label for="password">App password</label><input id="password" type="password" autocomplete="off" maxlength="40" aria-describedby="passHelp"></div>
+      </div>
+      <p class="soft small" id="passHelp"><span id="passSaved" hidden>Leave the app password empty to use the one in your extension settings. </span>This is a 16-letter code from Google, not your normal password. It needs 2-Step Verification. <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Create an app password</a>. This page does not save it.</p>
+      <div class="check"><input id="checked" type="checkbox"><label for="checked">I have read the PDF and compared it with the live website. I am sending this complaint in my own name.</label></div>
+      <div class="check" id="againRow" hidden><input id="again" type="checkbox"><label for="again">Send it again, although it was already sent.</label></div>
+      <div class="row"><button type="button" class="main" id="send">Send complaint</button><button type="button" id="test">Send a test to myself</button></div>
+      <p class="msg" id="sendMsg" role="status"></p>
+    </div>
+
+    <div class="way">
+      <h3>Send it on WhatsApp</h3>
+      <p>Opens a chat with the helpline, <span id="waNumber"></span>, with the message written. It also shows the PDF in its folder. Attach the PDF, then press send in WhatsApp.</p>
+      <a class="button" id="wa" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+    </div>
+
+    <div class="way">
+      <h3>File it on the government portal</h3>
+      <p>Log in or sign up on the portal, paste this text, and upload the PDF.</p>
+      <label for="text">Complaint text</label>
+      <textarea id="text" readonly></textarea>
+      <div class="row"><button type="button" id="copy">Copy text</button><button type="button" id="show">Show PDF in folder</button><a class="button" id="portal" target="_blank" rel="noopener noreferrer">Open portal</a></div>
+      <p class="msg" id="copyMsg" role="status"></p>
+    </div>
+    <p class="soft">Questions? Call <span id="phone"></span>.</p>
+  </section>
+</main>
+
+<script nonce="__NONCE__">
+const $ = (id) => document.getElementById(id), base = location.pathname.replace(/\/?$/, '/');
+const say = (id, text, kind = '') => { $(id).textContent = text; $(id).className = `msg ${kind}`; };
+const post = async (path, body) => {
+  let r;
+  try { r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch { throw new Error('This page lost its connection to the scanner. Ask Claude to prepare the complaint again.'); }
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error), j);
+  return j;
+};
+const time = (t) => new Date(t).toLocaleString('en-IN', { dateStyle: 'long', timeStyle: 'short' });
+let state, draft = null, hasInk = false;
+
+// Signature
+const pad = $('pad'), ink = pad.getContext('2d', { willReadFrequently: true });
+const fit = () => {
+  const w = pad.clientWidth, h = pad.clientHeight; if (!w) return;
+  const old = hasInk ? trimmed() : null, k = 2;
+  pad.width = w * k; pad.height = h * k; ink.setTransform(k, 0, 0, k, 0, 0);
+  ink.lineWidth = 2.4; ink.lineCap = ink.lineJoin = 'round'; ink.strokeStyle = ink.fillStyle = '#14213d';
+  if (old) place(old);
+};
+function box() {
+  const { width: W, height: H } = pad, d = ink.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+function trimmed() {
+  const b = box(); if (!b) return null;
+  const c = document.createElement('canvas'); c.width = b.w + 8; c.height = b.h + 8;
+  c.getContext('2d').drawImage(pad, b.x, b.y, b.w, b.h, 4, 4, b.w, b.h);
+  return c;
+}
+function place(img) {
+  const W = pad.clientWidth, H = pad.clientHeight, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = Math.min((W * .8) / iw, (H - 60) / ih, 1.5);
+  ink.clearRect(0, 0, W, H); ink.drawImage(img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k); hasInk = true;
+}
+const wipe = () => { ink.clearRect(0, 0, pad.clientWidth, pad.clientHeight); hasInk = false; };
+let last = null;
+pad.addEventListener('pointerdown', (e) => { pad.setPointerCapture(e.pointerId); last = [e.offsetX, e.offsetY]; ink.beginPath(); ink.arc(...last, 1.1, 0, 7); ink.fill(); hasInk = true; stale(); });
+pad.addEventListener('pointermove', (e) => { if (!last) return; ink.beginPath(); ink.moveTo(...last); last = [e.offsetX, e.offsetY]; ink.lineTo(...last); ink.stroke(); });
+for (const n of ['pointerup', 'pointercancel']) pad.addEventListener(n, () => { last = null; });
+$('clear').onclick = () => { wipe(); stale(); };
+$('upload').onclick = () => $('file').click();
+$('file').onchange = () => {
+  const f = $('file').files[0]; $('file').value = ''; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { place(img); URL.revokeObjectURL(url); stale(); say('makeMsg', ''); };
+  img.onerror = () => say('makeMsg', 'That file could not be read as a picture. Use a PNG or JPG.', 'bad');
+  img.src = url;
+};
+$('typed').onclick = () => {
+  const n = $('name').value.trim(); if (!n) { say('makeMsg', 'Enter your name first.', 'bad'); $('name').focus(); return; }
+  wipe(); let size = 54; const font = () => { ink.font = `italic ${size}px "Segoe Script","Snell Roundhand","Brush Script MT",cursive`; };
+  font(); while (ink.measureText(n).width > pad.clientWidth * .86 && size > 16) { size -= 2; font(); }
+  ink.textAlign = 'center'; ink.textBaseline = 'middle'; ink.fillText(n, pad.clientWidth / 2, pad.clientHeight / 2); hasInk = true; stale();
+};
+addEventListener('resize', fit);
+
+// What is sent is always what was shown: any change hides the old PDF.
+function stale() {
+  if (!draft) return;
+  draft = null; $('ready').hidden = true; $('pdf').removeAttribute('src'); $('checked').checked = $('again').checked = false; say('sendMsg', '');
+  say('makeMsg', 'You changed something. Create the PDF again to continue.');
+}
+for (const id of ['name', 'place', 'contact']) $(id).addEventListener('input', stale);
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  for (const [id, what] of [['name', 'your name'], ['place', 'your city and state'], ['contact', 'your phone or email']])
+    if (!$(id).value.trim()) { say('makeMsg', `Enter ${what}.`, 'bad'); $(id).focus(); return; }
+  const sig = hasInk && trimmed(); if (!sig) { say('makeMsg', 'Add your signature.', 'bad'); return; }
+  $('make').disabled = true; say('makeMsg', 'Creating the PDF. This takes a few seconds…');
+  try {
+    const r = await post('make', { name: $('name').value, place: $('place').value, contact: $('contact').value, signature: sig.toDataURL('image/png'), remember: $('remember').checked });
+    draft = r.draft; $('ready').hidden = false;
+    $('pdf').src = `${base}pdf/${r.draft}`; $('pdfTab').href = `${base}pdf/${r.draft}`; $('fileName').textContent = r.file; $('text').value = r.text; $('wa').href = r.whatsappLink;
+    say('makeMsg', ''); $('readyTitle').focus({ preventScroll: true }); $('readyTitle').scrollIntoView({ block: 'start' });
+  } catch (x) { say('makeMsg', x.message, 'bad'); }
+  $('make').disabled = false;
+};
+
+const send = async (test) => {
+  if (!$('gmail').value.trim()) { say('sendMsg', 'Enter your Gmail address.', 'bad'); $('gmail').focus(); return; }
+  if (!$('password').value && !state.hasPassword) { say('sendMsg', 'Enter your app password.', 'bad'); $('password').focus(); return; }
+  if (!test && !$('checked').checked) { say('sendMsg', 'Tick the box to confirm that you have checked the complaint.', 'bad'); $('checked').focus(); return; }
+  if (!test && !$('againRow').hidden && !$('again').checked) { say('sendMsg', 'This was already sent. Tick the second box to send it again.', 'bad'); $('again').focus(); return; }
+  $('send').disabled = $('test').disabled = true; say('sendMsg', 'Sending…');
+  try {
+    const r = await post('send', { draft, test, gmail: $('gmail').value, password: $('password').value, checked: $('checked').checked, again: $('again').checked });
+    if (test) say('sendMsg', `Test sent to ${r.to}. Nothing went to the helpline.`, 'good');
+    else { $('password').value = ''; sentBefore(r.at); say('sendMsg', `Gmail accepted your complaint to ${r.to} on ${time(r.at)}. This does not mean the government has registered it. If you get no reply, use WhatsApp or the portal.`, 'good'); }
+  } catch (x) { if (x.sentAt) sentBefore(x.sentAt); say('sendMsg', x.message, 'bad'); }
+  $('test').disabled = false; $('send').disabled = !!state.unreviewed.length;
+};
+const sentBefore = (t) => { $('againRow').hidden = false; $('again').checked = $('checked').checked = false; $('already').hidden = false; $('already').textContent = `You emailed this complaint on ${time(t)}.`; };
+$('send').onclick = () => send(false);
+$('test').onclick = () => send(true);
+const show = () => post('show', { draft }).catch((x) => say('copyMsg', x.message, 'bad'));
+$('wa').addEventListener('click', show); $('show').onclick = show;
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('text').value); say('copyMsg', 'Copied.', 'good'); } catch { $('text').select(); say('copyMsg', 'Press Ctrl+C to copy.'); } };
+
+(async () => {
+  const r = await fetch(`${base}state`).catch(() => null), s = r && await r.json();
+  if (!r?.ok) { $('intro').textContent = s?.error ?? 'This page has expired. Ask Claude to prepare the complaint again.'; return; }
+  state = s; const n = s.patterns.length;
+  $('intro').textContent = `${s.site}: ${n} suspected dark pattern${n === 1 ? '' : 's'} (${s.patterns.join(', ')}). Nothing is sent until you choose to send it.`;
+  $('form').hidden = false; fit();
+  $('name').value = s.who.name; $('place').value = s.who.place; $('contact').value = s.who.contact; $('remember').checked = s.remembered;
+  if (s.who.signature) { const i = new Image(); i.onload = () => { if (!hasInk) place(i); }; i.src = `data:image/png;base64,${s.who.signature}`; }
+  $('gmail').value = s.gmail; $('passSaved').hidden = !s.hasPassword; $('helpline').textContent = s.helpline; $('waNumber').textContent = s.whatsapp;
+  $('portal').href = s.portal.login; $('phone').textContent = `${s.phone.numbers.join(' or ')}, ${s.phone.hours}`;
+  if (s.sentAt) sentBefore(s.sentAt);
+  const warn = [];
+  if (s.unreviewed.length) warn.push(`Email is switched off because these findings were only flagged by automatic checks: ${s.unreviewed.join(', ')}. Ask Claude to review them, then prepare the complaint again.`);
+  if (s.unproven) warn.push(`${s.unproven} quoted passage${s.unproven === 1 ? ' is' : 's are'} not visible in any picture. Ask Claude to photograph the proof first.`);
+  if (warn.length) { $('warn').hidden = false; for (const w of warn) $('warn').append(Object.assign(document.createElement('p'), { textContent: w })); }
+  $('send').disabled = !!s.unreviewed.length;
+})();
+</script>
+</body>
+</html>

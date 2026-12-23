@@ -1,0 +1,27 @@
+# Pushing a tag such as v1.2.0 tests the code, builds both downloads from it, and publishes them.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run bundle
+      - run: gh release create "$GITHUB_REF_NAME" release/dark-pattern-scanner.mcpb release/dark-pattern-scanner.tgz --repo "$GITHUB_REPOSITORY" --title "Dark Pattern Scanner ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

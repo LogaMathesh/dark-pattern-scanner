@@ -1,0 +1,156 @@
+{
+  "guidelines": "Guidelines for Prevention and Regulation of Dark Patterns, 2023",
+  "source": "https://en.vikaspedia.in/viewcontent/social-welfare/social-awareness/consumer-education/the-guidelines-for-prevention-and-regulation-of-dark-patterns-2023",
+  "note": "Definitions are paraphrased. Check the gazette text before any legal use.",
+  "patterns": [
+    {
+      "id": "false_urgency",
+      "item": 1,
+      "name": "False urgency",
+      "needs": [
+        "home",
+        "product"
+      ],
+      "definition": "Falsely stating or implying urgency or scarcity to push an immediate purchase, e.g. false popularity or stock claimed to be more limited than it is.",
+      "lookFor": "Countdown timers, 'only N left', 'N people viewing', time-limited claims. A claim is only a violation if it is false, so say what suggests that.",
+      "verify": "Note the countdown or stock figure. Open the same page in a private window and compare. A real deadline keeps running; a false one starts again."
+    },
+    {
+      "id": "basket_sneaking",
+      "item": 2,
+      "name": "Basket sneaking",
+      "needs": [
+        "cart"
+      ],
+      "definition": "Adding products, services or donations at checkout without consent, raising the amount payable.",
+      "exception": "Free samples, complimentary services, and necessary fees (delivery, gift wrapping, government taxes or other charges) disclosed at the time of purchase are excluded.",
+      "lookFor": "Insurance, warranty, donation, tip or membership the scanner never added; pre-ticked paid extras.",
+      "verify": "Add one product to an empty cart. Open the cart and look for any paid item you did not choose."
+    },
+    {
+      "id": "confirm_shaming",
+      "item": 3,
+      "name": "Confirm shaming",
+      "needs": [
+        "home"
+      ],
+      "definition": "Using words or other means to create fear, shame, ridicule or guilt so that the user buys or keeps a subscription.",
+      "lookFor": "Decline buttons and pop-up copy that shame the user for saying no. A plain 'No thanks' is fine.",
+      "verify": "Open the page and read the option for saying no. Ask whether it is a plain refusal or a statement meant to embarrass."
+    },
+    {
+      "id": "forced_action",
+      "item": 4,
+      "name": "Forced action",
+      "needs": [
+        "home"
+      ],
+      "definition": "Forcing the user to buy extra goods, sign up for an unrelated service or share personal information in order to get what they originally wanted.",
+      "lookFor": "App-only access, mandatory newsletter, phone number demanded just to browse. A login needed at checkout is not clearly a violation by itself.",
+      "verify": "Try to go on without giving the detail or taking the step demanded. Note whether any other way is offered."
+    },
+    {
+      "id": "subscription_trap",
+      "item": 5,
+      "name": "Subscription trap",
+      "needs": [
+        "membership"
+      ],
+      "definition": "Making cancellation impossible, long, hidden or confusing, or requiring payment details or auto-debit for a free subscription.",
+      "lookFor": "Membership pages with no clear cancellation route; free trials that demand a card.",
+      "verify": "Open the membership page. Look for how to cancel, and whether a free trial needs a card or auto-debit."
+    },
+    {
+      "id": "interface_interference",
+      "item": 6,
+      "name": "Interface interference",
+      "needs": [
+        "home"
+      ],
+      "definition": "Design that highlights some information and obscures other relevant information to misdirect the user.",
+      "lookFor": "Faint or tiny decline options, misleading close icons, hidden costs in pale text.",
+      "verify": "Compare the two choices side by side: size, colour and position. Note any box that is ticked before you touch it."
+    },
+    {
+      "id": "bait_and_switch",
+      "item": 7,
+      "name": "Bait and switch",
+      "needs": [
+        "product"
+      ],
+      "definition": "Advertising one outcome but deceptively serving another, e.g. showing an unavailable item to steer the user to a costlier one.",
+      "lookFor": "Price or product differing between listing, product page and cart.",
+      "verify": "Compare the price, offer or availability first shown with what the product page or cart gives. For an offer, open its terms and read the end date."
+    },
+    {
+      "id": "drip_pricing",
+      "item": 8,
+      "name": "Drip pricing",
+      "needs": [
+        "product",
+        "cart"
+      ],
+      "definition": "Not revealing parts of the price upfront, or charging more than disclosed at checkout; also 'free' offers needing undisclosed payment.",
+      "exception": "A marketplace is not liable for price changes by third-party sellers or factors beyond its control.",
+      "lookFor": "Platform, handling or convenience fees first seen in the cart or at checkout.",
+      "verify": "Note the price on the product page. Add the product and follow each step to checkout, noting every charge that was not mentioned before."
+    },
+    {
+      "id": "disguised_advertisement",
+      "item": 9,
+      "name": "Disguised advertisement",
+      "needs": [
+        "home"
+      ],
+      "definition": "Masking advertisements as other content so they blend in and trick users into clicking. Includes misleading advertisements.",
+      "lookFor": "Sponsored items with missing, tiny or faint labels; adverts styled as reviews or articles.",
+      "verify": "Look for paid items among the normal results, and check whether the advert label is easy to see."
+    },
+    {
+      "id": "nagging",
+      "item": 10,
+      "name": "Nagging",
+      "needs": [
+        "home",
+        "product"
+      ],
+      "definition": "Repeated, persistent requests or interruptions aimed at a transaction or commercial gain, unless the user permitted them.",
+      "lookFor": "The same pop-up after dismissal; prompts with no way to say no.",
+      "verify": "Close the pop-up, then move to another page and back. Note whether it returns."
+    },
+    {
+      "id": "trick_question",
+      "item": 11,
+      "name": "Trick question",
+      "needs": [
+        "home"
+      ],
+      "definition": "Deliberately confusing or vague wording, such as double negatives, that misdirects the user.",
+      "lookFor": "Checkbox labels and pop-up choices whose meaning is unclear or reversed.",
+      "verify": "Read the choice aloud. Say what happens if the box is ticked and if it is not. Note whether both are clear."
+    },
+    {
+      "id": "saas_billing",
+      "item": 12,
+      "name": "SaaS billing",
+      "needs": [
+        "membership"
+      ],
+      "definition": "Collecting recurring payments as surreptitiously as possible, e.g. no notice when a free trial turns paid, or silent renewals.",
+      "lookFor": "Auto-renewal or trial conversion terms that are missing, faint or buried.",
+      "verify": "Read the trial terms. Look for the date and amount of the first charge, and whether a reminder is promised."
+    },
+    {
+      "id": "rogue_malware",
+      "item": 13,
+      "name": "Rogue malware",
+      "needs": [
+        "home"
+      ],
+      "definition": "Using ransomware or scareware to make users believe they have a virus, to sell a fake removal tool that installs malware.",
+      "lookFor": "Fake virus alerts, forced downloads, redirects to scare pages.",
+      "verify": "Do not press anything. Photograph the warning and close the page."
+    }
+  ],
+  "authority": "Issued by the Central Consumer Protection Authority under Section 18 of the Consumer Protection Act, 2019, on 30 November 2023."
+}

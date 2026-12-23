@@ -1,0 +1,165 @@
+{
+  "manifest_version": "0.3",
+  "name": "dark-pattern-scanner",
+  "display_name": "Dark Pattern Scanner",
+  "version": "1.1.0",
+  "description": "Checks Indian shopping websites for the 13 prohibited dark patterns, and helps you sign and send a complaint with marked screenshots.",
+  "long_description": "Give Claude a shopping website. The scanner visits it as a guest in a real browser, adds one product to the cart and checks for the 13 dark patterns in India's Guidelines for Prevention and Regulation of Dark Patterns, 2023.\n\n**What you get**\n\n- A PDF report where every suspected pattern is shown in a marked screenshot, with the page address and time\n- How the price changed from product page to cart\n- A complaint letter to the National Consumer Helpline\n- A page on your own computer to sign it, then send it by Gmail, WhatsApp or the government portal\n\n**What it never does**\n\n- Log in to a shop, place an order or pay\n- Send a complaint unless you press Send yourself\n- Work around a website that refuses automated visits\n- Share your details, except in the complaint you choose to send\n\nResults are suspicions with evidence, not legal findings. Check each one on the live page before you complain.\n\n**Needs:** Microsoft Edge or Google Chrome.",
+  "author": {
+    "name": "LogaMathesh",
+    "url": "https://github.com/LogaMathesh"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "icons": [
+    {
+      "src": "icon.png",
+      "size": "512x512"
+    }
+  ],
+  "screenshots": [
+    "screenshots/1-proof.png",
+    "screenshots/2-summary.png",
+    "screenshots/3-letter.png",
+    "screenshots/4-sign.png"
+  ],
+  "keywords": [
+    "dark patterns",
+    "consumer rights",
+    "India",
+    "CCPA",
+    "e-commerce",
+    "complaint"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "DPS_OUTPUT_DIR": "${user_config.reports_folder}",
+        "DPS_NAME": "${user_config.name}",
+        "DPS_PLACE": "${user_config.place}",
+        "DPS_CONTACT": "${user_config.contact}",
+        "DPS_GMAIL": "${user_config.gmail}",
+        "DPS_GMAIL_APP_PASSWORD": "${user_config.gmail_app_password}"
+      }
+    }
+  },
+  "user_config": {
+    "reports_folder": {
+      "type": "directory",
+      "title": "Reports folder",
+      "description": "Where reports and screenshots are saved. One scan takes about 5 to 20 MB.",
+      "required": true,
+      "default": "${DOCUMENTS}/Dark Pattern Reports"
+    },
+    "name": {
+      "type": "string",
+      "title": "Your name (optional)",
+      "description": "Filled in for you on the signing page.",
+      "required": false,
+      "default": ""
+    },
+    "place": {
+      "type": "string",
+      "title": "City and state (optional)",
+      "description": "Filled in for you on the signing page.",
+      "required": false,
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "title": "Phone or email (optional)",
+      "description": "Filled in for you on the signing page. Printed on the complaint letter.",
+      "required": false,
+      "default": ""
+    },
+    "gmail": {
+      "type": "string",
+      "title": "Gmail address (optional)",
+      "description": "Only if you want to send complaints by email.",
+      "required": false,
+      "default": ""
+    },
+    "gmail_app_password": {
+      "type": "string",
+      "title": "Gmail app password (optional)",
+      "description": "A 16-letter code from Google, not your normal password. Leave empty to type it each time.",
+      "required": false,
+      "sensitive": true,
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "scan_site",
+      "description": "Visit a shopping website as a guest and check it"
+    },
+    {
+      "name": "get_scan",
+      "description": "See progress, results and recent scans"
+    },
+    {
+      "name": "get_evidence",
+      "description": "Read one page's text and pictures, or a close-up of a quote"
+    },
+    {
+      "name": "record_findings",
+      "description": "Save a judgement backed by exact quotes"
+    },
+    {
+      "name": "capture_proof",
+      "description": "Photograph quotes that were folded away or out of view"
+    },
+    {
+      "name": "generate_report",
+      "description": "Create the PDF report with marked screenshots"
+    },
+    {
+      "name": "prepare_complaint",
+      "description": "Create the complaint and open a page where you sign and send it"
+    },
+    {
+      "name": "scan_list",
+      "description": "Scan up to 10 websites, or a saved list"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "check_a_shop",
+      "description": "Scan one site, judge the evidence and make the report",
+      "arguments": [
+        "website"
+      ],
+      "text": "Scan ${arguments.website} for dark patterns, judge the evidence fairly, photograph the proof, and make the PDF report. Then tell me what you found and what I should check myself."
+    },
+    {
+      "name": "prepare_a_complaint",
+      "description": "Turn the latest scan of a site into a complaint you can sign and send",
+      "arguments": [
+        "website"
+      ],
+      "text": "Prepare the complaint for the most recent scan of ${arguments.website}. Check that every suspected pattern is reviewed and photographed first. Then open the signing page for me and tell me what to check before I send it."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LogaMathesh/dark-pattern-scanner.git"
+  },
+  "homepage": "https://github.com/LogaMathesh/dark-pattern-scanner",
+  "documentation": "https://github.com/LogaMathesh/dark-pattern-scanner#readme",
+  "support": "https://github.com/LogaMathesh/dark-pattern-scanner/issues"
+}
